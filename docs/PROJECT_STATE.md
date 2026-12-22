@@ -15,8 +15,8 @@ This is the mutable coordination file. Update it after each task. Unknown is not
 
 ## Coordination protocol
 
-1. Before work, `git fetch` and read latest `docs/PROJECT_STATE.md` from the agreed shared documentation branch. Announce task, repository, branch, owner, impacted modules and whether production mutation is planned. For parallel models, use separate branches/worktrees, and coordinate overlapping files.
-2. Every completed/blocked task appends a short entry below. Integrate code normally, merge state edits without losing others' entries; prefer add-only log entries. Never use force push to resolve concurrent work. Only one operator deploys or runs migrations at a time.
+1. Before work, `git fetch origin codex/project-handoff` in Phantom and read latest `docs/PROJECT_STATE.md` from `origin/codex/project-handoff`. This separate documentation branch avoids triggering the production WIP updater. Announce task, repository, branch, owner, impacted modules and whether production mutation is planned. For parallel models, use separate branches/worktrees, and coordinate overlapping files.
+2. Every completed/blocked task appends a short entry below and pushes it to `codex/project-handoff`. Integrate code normally in the relevant repository, merge state edits without losing others' entries; prefer add-only log entries. Never use force push to resolve concurrent work. Only one operator deploys or runs migrations at a time.
 3. At next session, check latest branch/source and live state as necessary. The archive is a snapshot, not a live synchronization mechanism. For external AI tools without Git access, provide the newest two docs and relevant code diff manually.
 
 ## Task log
